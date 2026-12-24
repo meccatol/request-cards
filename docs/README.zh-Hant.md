@@ -86,10 +86,10 @@ description = "在 Claude 旁邊顯示請求卡片"
 
 ### 5. 使用 Herdr 桌面應用程式
 
-複製這個儲存庫，然後在 `~/.config/herdr-app/keys.json` 的 `global` 區段加入下面這一行，並換成你自己的路徑。它會在同一個分頁的 Claude 旁邊開啟。
+先依第 2 項安裝指令，然後在 `~/.config/herdr-app/keys.json` 的 `global` 區段加入下面這一行。它會在同一個分頁的 Claude Code 或 Codex 旁邊開啟。
 
 ```json
-"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/request-cards/run.sh", "screen.mjs", "--same-tab"]}}
+"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["zsh", "-lic", "request-cards --same-tab"]}}
 ```
 
 ### 6. 重讀以前的對話
@@ -97,6 +97,18 @@ description = "在 Claude 旁邊顯示請求卡片"
 先依第 2 項安裝指令。
 
 已經結束的對話也能看。在當時對話的資料夾中執行 `request-cards`，按 `n` 直到出現要找的對話。用 `/` 尋找文字，用 `y` 複製回答。
+
+## 更新
+
+新版本不會自動安裝。請依你的安裝方式執行對應的指令。變更內容可在[提交紀錄](https://github.com/meccatol/request-cards/commits/main)中查看。
+
+| 安裝方式 | 更新指令 |
+|---|---|
+| Claude Code mod | `claude plugin update request-cards@request-cards` |
+| `request-cards` 指令 | `npm install -g github:meccatol/request-cards` |
+| Herdr 外掛 | `herdr plugin update meccatol.request-cards` |
+
+更新 mod 後請重新啟動 Claude Code。
 
 ## 按鍵
 

@@ -86,10 +86,10 @@ description = "요청 카드를 옆에 붙이기, 떼기"
 
 ### 5. Herdr 데스크톱 앱을 쓸 때
 
-이 저장소를 내려받고 `~/.config/herdr-app/keys.json` 의 `global` 에 아래 줄을 넣습니다. 경로는 내려받은 곳으로 바꿉니다. 같은 탭의 Claude 옆에 열립니다.
+명령을 2번처럼 설치하고 `~/.config/herdr-app/keys.json` 의 `global` 에 아래 줄을 넣습니다. 같은 탭의 Claude Code 나 Codex 옆에 열립니다.
 
 ```json
-"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/request-cards/run.sh", "screen.mjs", "--same-tab"]}}
+"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["zsh", "-lic", "request-cards --same-tab"]}}
 ```
 
 ### 6. 지난 대화를 다시 읽을 때
@@ -97,6 +97,18 @@ description = "요청 카드를 옆에 붙이기, 떼기"
 명령은 2번처럼 설치합니다.
 
 이미 끝난 대화도 볼 수 있습니다. 그 대화를 했던 폴더에서 `request-cards` 를 실행하고, 찾는 대화가 나올 때까지 `n` 을 누릅니다. `/` 로 글을 찾고 `y` 로 답변을 복사합니다.
+
+## 업데이트하기
+
+새 버전은 저절로 설치되지 않습니다. 설치한 방법에 맞는 명령을 실행합니다. 바뀐 내용은 [커밋 목록](https://github.com/meccatol/request-cards/commits/main)에서 볼 수 있습니다.
+
+| 설치한 것 | 업데이트 명령 |
+|---|---|
+| Claude Code mod | `claude plugin update request-cards@request-cards` |
+| `request-cards` 명령 | `npm install -g github:meccatol/request-cards` |
+| Herdr 플러그인 | `herdr plugin update meccatol.request-cards` |
+
+mod 를 업데이트한 뒤에는 Claude Code 를 다시 시작합니다.
 
 ## 키
 

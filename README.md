@@ -86,10 +86,10 @@ description = "Request cards beside Claude"
 
 ### 5. Herdr desktop app
 
-Clone this repository, then add a key to the `global` section of `~/.config/herdr-app/keys.json`, with your own path. It opens beside the Claude in the same tab.
+Install the command as in 2, then add a key to the `global` section of `~/.config/herdr-app/keys.json`. It opens beside the agent in the same tab.
 
 ```json
-"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/request-cards/run.sh", "screen.mjs", "--same-tab"]}}
+"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["zsh", "-lic", "request-cards --same-tab"]}}
 ```
 
 ### 6. Rereading an earlier conversation
@@ -97,6 +97,18 @@ Clone this repository, then add a key to the `global` section of `~/.config/herd
 Install the command as in 2.
 
 It also works after the conversation has ended. Run `request-cards` in the folder where you had it and press `n` until it appears. `/` finds text and `y` copies the answer.
+
+## Updating
+
+New versions do not arrive by themselves. Run the line for the way you installed it. The [commits](https://github.com/meccatol/request-cards/commits/main) show what changed.
+
+| Installed as | Update with |
+|---|---|
+| Claude Code mod | `claude plugin update request-cards@request-cards` |
+| `request-cards` command | `npm install -g github:meccatol/request-cards` |
+| Herdr plugin | `herdr plugin update meccatol.request-cards` |
+
+Restart Claude Code after updating the mod.
 
 ## Keys
 

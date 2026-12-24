@@ -1,6 +1,6 @@
 {
   "name": "request-cards",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Your requests, Claude's answers and live progress as cards in a pane. Open it with /request-cards.",
   "license": "MIT",
   "repository": "https://github.com/meccatol/request-cards",

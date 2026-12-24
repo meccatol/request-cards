@@ -86,10 +86,10 @@ description = "リクエストカードを Claude の横に表示"
 
 ### 5. Herdr デスクトップアプリを使う
 
-このリポジトリをクローンし、`~/.config/herdr-app/keys.json` の `global` に次の行を追加します。パスは自分の環境に合わせてください。同じタブの Claude の横に開きます。
+コマンドを 2 と同じ手順でインストールし、`~/.config/herdr-app/keys.json` の `global` に次の行を追加します。同じタブの Claude Code または Codex の横に開きます。
 
 ```json
-"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/request-cards/run.sh", "screen.mjs", "--same-tab"]}}
+"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["zsh", "-lic", "request-cards --same-tab"]}}
 ```
 
 ### 6. 以前の会話を読み返す
@@ -97,6 +97,18 @@ description = "リクエストカードを Claude の横に表示"
 コマンドは 2 と同じ手順でインストールします。
 
 終わった会話も読めます。その会話をしたフォルダで `request-cards` を実行し、目的の会話が出るまで `n` を押します。`/` で検索し、`y` で回答をコピーします。
+
+## アップデート
+
+新しいバージョンは自動ではインストールされません。インストール方法に合ったコマンドを実行してください。変更点は[コミット一覧](https://github.com/meccatol/request-cards/commits/main)で確認できます。
+
+| インストールしたもの | アップデートのコマンド |
+|---|---|
+| Claude Code の mod | `claude plugin update request-cards@request-cards` |
+| `request-cards` コマンド | `npm install -g github:meccatol/request-cards` |
+| Herdr プラグイン | `herdr plugin update meccatol.request-cards` |
+
+mod をアップデートしたら Claude Code を再起動してください。
 
 ## キー
 

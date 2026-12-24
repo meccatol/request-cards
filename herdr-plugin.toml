@@ -1,6 +1,6 @@
 id = "meccatol.request-cards"
 name = "Request Cards"
-version = "0.2.0"
+version = "0.2.1"
 min_herdr_version = "0.9.0"
 description = "Your requests, the answers and live progress for the Claude Code or Codex conversation in front of you. A popup or a narrow side pane, in 11 languages."
 platforms = ["macos", "linux"]
