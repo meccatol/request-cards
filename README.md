@@ -1,6 +1,6 @@
 # Request Cards for Herdr
 
-English | [한국어](README.ko.md)
+English | [한국어](docs/README.ko.md) | [日本語](docs/README.ja.md) | [简体中文](docs/README.zh-Hans.md) | [繁體中文](docs/README.zh-Hant.md) | [Deutsch](docs/README.de.md) | [Español](docs/README.es.md) | [Français](docs/README.fr.md) | [Italiano](docs/README.it.md) | [Português (Brasil)](docs/README.pt-BR.md) | [Русский](docs/README.ru.md)
 
 See what you asked Claude Code, what it answered, and how far it has got, without scrolling back through the conversation. Press a key and it opens over your work. Press `q` and it is gone.
 

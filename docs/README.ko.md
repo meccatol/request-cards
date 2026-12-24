@@ -1,10 +1,10 @@
 # Herdr 용 요청 카드
 
-[English](README.md) | 한국어
+[English](../README.md) | 한국어 | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md)
 
 Claude Code 에 무엇을 시켰고, 뭐라고 답했고, 지금 어디까지 했는지 대화를 거슬러 올라가지 않고 봅니다. 단축키를 누르면 화면 위에 뜨고, `q` 를 누르면 사라집니다.
 
-![요청마다 카드 한 장. 하는 중인 일은 노란색과 막대로 보인다](images/cards.png)
+![요청마다 카드 한 장. 하는 중인 일은 노란색과 막대로 보인다](../images/cards.png)
 
 ## 세 가지 모양
 
@@ -12,11 +12,11 @@ Claude Code 에 무엇을 시켰고, 뭐라고 답했고, 지금 어디까지 �
 
 **목록과 답변.** 왼쪽에서 요청을 고르면 오른쪽에 답변 전체가 나옵니다. 표도 모양대로 보입니다.
 
-![왼쪽은 요청 목록, 오른쪽은 답변 전체](images/split.png)
+![왼쪽은 요청 목록, 오른쪽은 답변 전체](../images/split.png)
 
 **좁은 옆 창.** 일하는 동안 Claude 옆에 붙여 둡니다.
 
-<img src="images/narrow.png" alt="요청을 시간 순서로 보여 주는 좁은 창" width="300">
+<img src="../images/narrow.png" alt="요청을 시간 순서로 보여 주는 좁은 창" width="300">
 
 ## 설치
 
@@ -104,4 +104,4 @@ npm test
 
 ## 라이선스
 
-[MIT](LICENSE)
+[MIT](../LICENSE)
