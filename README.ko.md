@@ -1,0 +1,107 @@
+# Herdr 용 요청 카드
+
+[English](README.md) | 한국어
+
+Claude Code 에 무엇을 시켰고, 뭐라고 답했고, 지금 어디까지 했는지 대화를 거슬러 올라가지 않고 봅니다. 단축키를 누르면 화면 위에 뜨고, `q` 를 누르면 사라집니다.
+
+![요청마다 카드 한 장. 하는 중인 일은 노란색과 막대로 보인다](images/cards.png)
+
+## 세 가지 모양
+
+`v` 를 누르면 바뀝니다. 띄우는 창은 고른 모양을 기억합니다.
+
+**목록과 답변.** 왼쪽에서 요청을 고르면 오른쪽에 답변 전체가 나옵니다. 표도 모양대로 보입니다.
+
+![왼쪽은 요청 목록, 오른쪽은 답변 전체](images/split.png)
+
+**좁은 옆 창.** 일하는 동안 Claude 옆에 붙여 둡니다.
+
+<img src="images/narrow.png" alt="요청을 시간 순서로 보여 주는 좁은 창" width="300">
+
+## 설치
+
+macOS, [Herdr](https://herdr.dev) 0.9 이상, [Node.js](https://nodejs.org) 20 이상이 필요합니다.
+
+```sh
+herdr plugin install meccatol/herdr-request-cards
+```
+
+`~/.config/herdr/config.toml` 에 단축키를 넣고 `herdr server reload-config` 를 실행합니다.
+
+```toml
+[[keys.command]]
+key = "prefix+m"
+type = "plugin_action"
+command = "meccatol.request-cards.popup"
+description = "요청 카드 띄우기"
+
+[[keys.command]]
+key = "prefix+shift+m"
+type = "plugin_action"
+command = "meccatol.request-cards.side"
+description = "요청 카드를 옆에 붙이기, 떼기"
+```
+
+## 키
+
+| 키 | 하는 일 |
+|---|---|
+| `↑` `↓` 또는 `j` `k` | 요청 고르기 |
+| `Enter` 또는 클릭 | 답변 전체 펼치기 |
+| `/` | 요청과 답변에서 찾기 |
+| `y` | 답변 복사 |
+| `v` | 모양 바꾸기 |
+| `d` `u` 또는 휠 | 위아래로 넘기기 |
+| `g` `G` | 맨 처음 요청, 가장 최근 요청 |
+| `q` | 닫기 |
+
+## 언어
+
+한국어, 영어, 일본어, 중국어 간체와 번체, 독일어, 스페인어, 프랑스어, 이탈리아어, 포르투갈어(브라질), 러시아어를 지원합니다. macOS 설정의 첫 번째 언어를 따릅니다.
+
+직접 정하려면 언어 코드(`en`, `ko`, `ja`, `zh-Hans`, `zh-Hant`, `de`, `es`, `fr`, `it`, `pt-BR`, `ru`)를 파일에 적습니다.
+
+```sh
+mkdir -p ~/.config/herdr/plugins/config/meccatol.request-cards
+echo ko > ~/.config/herdr/plugins/config/meccatol.request-cards/language
+```
+
+## Herdr 데스크톱 앱에서 쓰기
+
+이 저장소를 내려받고 `~/.config/herdr-app/keys.json` 의 `global` 에 아래 줄을 넣습니다. 경로는 내려받은 곳으로 바꿉니다. 같은 탭의 Claude 옆에 열립니다.
+
+```json
+"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/herdr-request-cards/run.sh", "screen.mjs", "--same-tab"]}}
+```
+
+## 긴 작업의 진행 막대 (원할 때만)
+
+Claude Code 는 긴 작업이 어디까지 됐는지 기록하지 않습니다. 막대를 보려면 Claude 나 스크립트가 작은 파일을 계속 고쳐 쓰게 해야 합니다.
+
+- **파일:** `~/.claude/progress/<폴더>.txt`. `<폴더>` 는 Claude 가 일하는 폴더 경로의 `/` 를 모두 `-` 로 바꾼 것입니다. `/Users/you/shop` 이면 `-Users-you-shop.txt` 입니다.
+- **첫 줄:** `23/40` 이나 `전체 40 중 23` 같은 개수. 남은 시간을 알면 `남은 예상 약 3분` 도 적습니다.
+- **둘째 줄:** 지금 하는 일.
+
+파일이 비었거나 10분 동안 바뀌지 않으면 막대가 사라집니다.
+
+## 알아 둘 것
+
+- **읽기만 합니다.** Claude Code 가 맥에 저장해 둔 대화 파일을 읽습니다. 아무 데도 보내지 않고 토큰도 쓰지 않습니다. 저장하는 것은 고른 모양 하나뿐입니다.
+- **계정이 여러 개여도 됩니다.** `~/.claude` 와, `CLAUDE_CONFIG_DIR` 로 쓰는 `~/.claude-*` 폴더를 모두 찾습니다.
+- **Claude Code 가 업데이트되면 안 될 수 있습니다.** 대화 파일의 형식은 공식 문서가 없습니다. 업데이트 뒤에 요청이 빠져 보이면 이슈로 알려 주세요.
+- **아직은 어두운 배경용입니다.** 밝은 배경에서는 글자가 잘 안 보입니다.
+
+## 고쳐 쓰기
+
+```sh
+herdr plugin link .
+npm test
+```
+
+## 고마운 곳
+
+요청마다 카드 한 장으로 보여 주는 생각은 Herdr 데스크톱 앱용 [herdr-rounds](https://github.com/nakamotosai/herdr-rounds) 에서 얻었습니다. 코드는 가져오지 않았습니다.
+
+## 라이선스
+
+[MIT](LICENSE)

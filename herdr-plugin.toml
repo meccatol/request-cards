@@ -1,0 +1,32 @@
+id = "meccatol.request-cards"
+name = "Request Cards"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Your requests, Claude's answers and live progress for the Claude Code conversation in front of you. A popup or a narrow side pane, in 11 languages."
+platforms = ["macos"]
+
+[[actions]]
+id = "popup"
+title = "Request Cards: open"
+contexts = ["pane"]
+command = ["sh", "run.sh", "open.mjs", "popup"]
+
+[[actions]]
+id = "side"
+title = "Request Cards: show or hide beside Claude"
+contexts = ["pane"]
+command = ["sh", "run.sh", "open.mjs", "side"]
+
+[[panes]]
+id = "popup"
+title = "Request Cards"
+placement = "popup"
+width = "86%"
+height = "90%"
+command = ["sh", "run.sh", "screen.mjs"]
+
+[[panes]]
+id = "side"
+title = "Requests"
+placement = "split"
+command = ["sh", "run.sh", "screen.mjs", "--view", "narrow"]
