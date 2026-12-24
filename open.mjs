@@ -14,7 +14,7 @@ const mode = process.argv[2];
 const attached = near.find((p) => p.label === "Requests");
 if (mode === "side" && attached) run("plugin", "pane", "close", attached.pane_id);
 else {
-  // when the focused pane is not Claude, use the Claude pane of the same tab
+  // when no agent runs in the focused pane, use one in the same tab
   const target = [here, ...near.map((p) => p.pane_id)].find((id) => id && sessionOfPane(id)) || here;
   const args = ["plugin", "pane", "open", "--plugin", "meccatol.request-cards", "--entrypoint", mode, "--env", `REQUEST_CARDS_PANE=${target}`];
   if (mode === "side") {

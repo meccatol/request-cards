@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { Conversation } from "../conversation.mjs";
 import { complete, LANGUAGES, match } from "../languages.mjs";
-import { fit, markdown, width } from "../text.mjs";
+import { firstWords, fit, markdown, width } from "../text.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const at = (s) => new Date(Date.UTC(2026, 0, 1, 9, 0, s)).toISOString();
@@ -41,6 +41,30 @@ test("follows a line that arrives in two pieces", () => {
   assert.equal(talk.turns[1].done, false);
   fs.appendFileSync(copy, bytes.subarray(cut)); talk.update();
   assert.equal(talk.turns[1].answer, "고쳤습니다");
+});
+
+test("reads a Codex conversation", () => {
+  const codex = path.join(path.dirname(file), "rollout-b.jsonl"), event = (payload, s) => ({ timestamp: at(s), type: "event_msg", payload });
+  const item = (item, s) => event({ type: "item_completed", item }, s);
+  fs.writeFileSync(codex, [
+    { timestamp: at(0), type: "session_meta", payload: { id: "b", cwd: "/work/shop" } },
+    { timestamp: at(0), type: "response_item", payload: { type: "message", role: "user", content: [{ type: "input_text", text: "<environment_context>" }] } },
+    item({ type: "UserMessage", content: [{ type: "text", text: "Why does checkout fail?" }] }, 1),
+    item({ type: "Reasoning", summary_text: [] }, 2),
+    item({ type: "CommandExecution", command: ["/bin/zsh", "-lc", "cat cart.ts"] }, 3),
+    item({ type: "AgentMessage", content: [{ type: "Text", text: "Two codes at once." }] }, 4),
+    event({ type: "task_complete", last_agent_message: "Two codes at once." }, 5),
+    item({ type: "UserMessage", content: [{ type: "text", text: "Fix it" }] }, 9),
+    item({ type: "CommandExecution", command: ["/bin/zsh", "-lc", "npm test"] }, 10),
+  ].map((l) => JSON.stringify(l) + "\n").join(""));
+  const talk = new Conversation(codex);
+  talk.update();
+  assert.deepEqual(talk.turns.map((t) => [t.prompt, t.answer, t.tools, t.done, t.doing]), [["Why does checkout fail?", "Two codes at once.", 1, true, ""], ["Fix it", "", 1, false, "npm test"]]);
+  assert.equal(talk.folder, "/work/shop");
+});
+
+test("a card shows the words of an answer, not its Markdown", () => {
+  assert.equal(firstWords("`sleep 15` ended.\n\n## Next\n\n```sh\nls\n```\n- **One**\n- Two\n\n| a |\n|---|"), "sleep 15 ended. One Two");
 });
 
 test("every language has every word", () => {

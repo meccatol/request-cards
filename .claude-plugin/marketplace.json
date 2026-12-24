@@ -1,0 +1,5 @@
+{
+  "name": "herdr-request-cards",
+  "owner": { "name": "meccatol" },
+  "plugins": [{ "name": "request-cards", "source": "./" }]
+}

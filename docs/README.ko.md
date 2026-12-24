@@ -2,7 +2,7 @@
 
 [English](../README.md) | 한국어 | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md)
 
-Claude Code 에 무엇을 시켰고, 뭐라고 답했고, 지금 어디까지 했는지 대화를 거슬러 올라가지 않고 봅니다. 단축키를 누르면 화면 위에 뜨고, `q` 를 누르면 사라집니다.
+Claude Code 나 Codex 에 무엇을 시켰고, 뭐라고 답했고, 지금 어디까지 했는지 대화를 거슬러 올라가지 않고 봅니다. 단축키를 누르면 화면 위에 뜨고, `q` 를 누르면 사라집니다.
 
 ![요청마다 카드 한 장. 하는 중인 일은 노란색과 막대로 보인다](../images/cards.png)
 
@@ -19,6 +19,8 @@ Claude Code 에 무엇을 시켰고, 뭐라고 답했고, 지금 어디까지 �
 <img src="../images/narrow.png" alt="요청을 시간 순서로 보여 주는 좁은 창" width="300">
 
 ## 설치
+
+### Herdr 에서 쓰기
 
 macOS, [Herdr](https://herdr.dev) 0.9 이상, [Node.js](https://nodejs.org) 20 이상이 필요합니다.
 
@@ -42,6 +44,33 @@ command = "meccatol.request-cards.side"
 description = "요청 카드를 옆에 붙이기, 떼기"
 ```
 
+### Herdr 없이 아무 터미널에서나 쓰기
+
+[Node.js](https://nodejs.org) 20 이상이 필요합니다. macOS 에서 테스트했고 Linux 에서는 아직 테스트하지 못했습니다.
+
+```sh
+npm install -g github:meccatol/herdr-request-cards
+request-cards
+```
+
+일하는 폴더에서, 다른 창이나 나눈 화면에 실행합니다. 그 폴더의 가장 최근 Claude Code 또는 Codex 대화가 열리고, `n` 을 누르면 다음 대화로 넘어갑니다.
+
+tmux 를 쓴다면 `~/.tmux.conf` 에 이 줄을 넣으면 `prefix+a` 로 화면 위에 뜹니다.
+
+```sh
+bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
+```
+
+### Claude Code 안에서 mod 로 쓰기
+
+Claude Code 만 쓴다면 다른 것은 필요 없습니다. Node.js 도 필요 없습니다. Claude Code 입력 칸에 이렇게 칩니다.
+
+```
+/plugin install request-cards --marketplace meccatol/herdr-request-cards
+```
+
+그다음 `/request-cards` 를 칩니다. 지금 대화의 카드가 옆 창에 최근 것부터 열리고, 카드를 클릭하면 답변 전체가 나옵니다. 세 가지 모양과 아래의 키는 터미널에서 실행할 때만 쓸 수 있습니다.
+
 ## 키
 
 | 키 | 하는 일 |
@@ -51,6 +80,7 @@ description = "요청 카드를 옆에 붙이기, 떼기"
 | `/` | 요청과 답변에서 찾기 |
 | `y` | 답변 복사 |
 | `v` | 모양 바꾸기 |
+| `n` | 이 폴더의 다음 대화 (Herdr 없이 실행했을 때) |
 | `d` `u` 또는 휠 | 위아래로 넘기기 |
 | `g` `G` | 맨 처음 요청, 가장 최근 요청 |
 | `q` | 닫기 |
@@ -86,10 +116,10 @@ Claude Code 는 긴 작업이 어디까지 됐는지 기록하지 않습니다. 
 
 ## 알아 둘 것
 
-- **읽기만 합니다.** Claude Code 가 맥에 저장해 둔 대화 파일을 읽습니다. 아무 데도 보내지 않고 토큰도 쓰지 않습니다. 저장하는 것은 고른 모양 하나뿐입니다.
-- **계정이 여러 개여도 됩니다.** `~/.claude` 와, `CLAUDE_CONFIG_DIR` 로 쓰는 `~/.claude-*` 폴더를 모두 찾습니다.
-- **Claude Code 가 업데이트되면 안 될 수 있습니다.** 대화 파일의 형식은 공식 문서가 없습니다. 업데이트 뒤에 요청이 빠져 보이면 이슈로 알려 주세요.
-- **아직은 어두운 배경용입니다.** 밝은 배경에서는 글자가 잘 안 보입니다.
+- **읽기만 합니다.** Claude Code 나 Codex 가 맥에 저장해 둔 대화 파일을 읽습니다. 아무 데도 보내지 않고 토큰도 쓰지 않습니다. 저장하는 것은 고른 모양 하나뿐입니다.
+- **계정이 여러 개여도 됩니다.** `~/.claude` 와, `CLAUDE_CONFIG_DIR` 로 쓰는 `~/.claude-*` 폴더를 모두 찾습니다. Codex 대화는 `~/.codex*` 와 `CODEX_HOME` 에서 찾습니다.
+- **Claude Code 나 Codex 가 업데이트되면 안 될 수 있습니다.** 대화 파일의 형식은 공식 문서가 없습니다. 업데이트 뒤에 요청이 빠져 보이면 이슈로 알려 주세요.
+- **어두운 배경과 밝은 배경 모두 됩니다.** 터미널 배경에 맞춰 색을 고릅니다. 잘못 고르면 `REQUEST_CARDS_THEME` 을 `light` 나 `dark` 로 정합니다.
 
 ## 고쳐 쓰기
 

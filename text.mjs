@@ -5,6 +5,8 @@ export const color = {
   text: rgb("e6e8ec"), soft: rgb("a9b0bb"), dim: rgb("6d7582"), line: rgb("3a404a"),
   accent: rgb("7aa9ff"), work: rgb("f0b84a"), good: rgb("6fcf97"), code: rgb("e0a878"), bold: "\x1b[1m", chosen: rgb("222a38", 48),
 };
+const LIGHT = { text: "1d1f23", soft: "4a5160", dim: "757d8a", line: "c5cbd4", accent: "1f5fbf", work: "a86500", good: "1d7a46", code: "a04a1a" };
+export function useLightColours() { for (const [name, hex] of Object.entries(LIGHT)) color[name] = rgb(hex); color.chosen = rgb("e2eaf8", 48); }
 export const paint = (style, text) => text ? style + text + RESET : "";
 
 const WIDE = /[\u1100-\u115f\u2e80-\u303e\u3041-\u33ff\u3400-\u4dbf\u4e00-\u9fff\ua000-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]|[\u{1f300}-\u{1faff}\u{20000}-\u{3fffd}]/u;
@@ -67,7 +69,7 @@ function inline(text, base) {
   if (last < text.length) runs.push([text.slice(last), base]);
   return runs;
 }
-export const firstWords = (markdown) => markdown.split("\n").map((l) => l.trim()).filter((l) => l && !/^([|`#>-]{1,3}|-{3,})/.test(l)).join(" ").replace(/\*\*|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+export { firstWords } from "./words.mjs";
 
 function tableLines(rows, w) {
   const count = Math.max(...rows.map((r) => r.length));

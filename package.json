@@ -1,7 +1,9 @@
 {
   "name": "herdr-request-cards",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
+  "description": "Your requests, the answers and live progress for Claude Code and Codex, in any terminal.",
+  "repository": "github:meccatol/herdr-request-cards",
+  "bin": { "request-cards": "screen.mjs" },
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=20" },

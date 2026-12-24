@@ -2,7 +2,7 @@
 
 [English](../README.md) | [한국어](README.ko.md) | 日本語 | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md)
 
-Claude Code に何を頼み、どう答え、いまどこまで進んだかを、会話をさかのぼらずに確認できます。キーを押すと作業画面の上に開き、`q` を押すと消えます。
+Claude Code や Codex に何を頼み、どう答え、いまどこまで進んだかを、会話をさかのぼらずに確認できます。キーを押すと作業画面の上に開き、`q` を押すと消えます。
 
 ![依頼ごとに 1 枚のカード。実行中の依頼は黄色で、進み具合のバーが付く](../images/cards.png)
 
@@ -19,6 +19,8 @@ Claude Code に何を頼み、どう答え、いまどこまで進んだかを�
 <img src="../images/narrow.png" alt="依頼を時間順に並べた細い表示" width="300">
 
 ## インストール
+
+### Herdr で使う
 
 macOS、[Herdr](https://herdr.dev) 0.9 以降、[Node.js](https://nodejs.org) 20 以降が必要です。
 
@@ -42,6 +44,33 @@ command = "meccatol.request-cards.side"
 description = "リクエストカードを Claude の横に表示"
 ```
 
+### Herdr なしで、どのターミナルでも使う
+
+[Node.js](https://nodejs.org) 20 以降が必要です。macOS でテスト済みです。Linux ではまだテストしていません。
+
+```sh
+npm install -g github:meccatol/herdr-request-cards
+request-cards
+```
+
+作業中のフォルダで、別のウィンドウかペインから実行します。そのフォルダの最新の Claude Code または Codex の会話が開き、`n` で次の会話に移ります。
+
+tmux では、`~/.tmux.conf` に次の行を書くと `prefix+a` でポップアップとして開きます。
+
+```sh
+bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
+```
+
+### Claude Code の中で mod として使う
+
+Claude Code だけを使っているなら、ほかに必要なものはありません。Node.js も不要です。Claude Code の入力欄にこう入力します。
+
+```
+/plugin install request-cards --marketplace meccatol/herdr-request-cards
+```
+
+続けて `/request-cards` と入力します。今の会話のカードが新しい順にペインに開き、クリックすると回答全体を読めます。3 つの表示と下のキーは、ターミナルで実行したときだけ使えます。
+
 ## キー
 
 | キー | 動作 |
@@ -51,6 +80,7 @@ description = "リクエストカードを Claude の横に表示"
 | `/` | 依頼と回答から検索する |
 | `y` | 回答をコピーする |
 | `v` | 表示を切り替える |
+| `n` | このフォルダの次の会話（Herdr なしで起動したとき） |
 | `d` `u` または ホイール | スクロールする |
 | `g` `G` | 最初の依頼、最新の依頼 |
 | `q` | 閉じる |
@@ -86,10 +116,10 @@ Claude Code は長い作業の進み具合を記録しません。バーを出�
 
 ## 知っておいてほしいこと
 
-- **読むだけです。** Claude Code が Mac に保存している会話ファイルを読みます。どこにも送信せず、トークンも使いません。保存するのは選んだ表示だけです。
-- **複数のアカウントで使えます。** `~/.claude` と、`CLAUDE_CONFIG_DIR` として使っている `~/.claude-*` フォルダを探します。
-- **Claude Code の更新で動かなくなることがあります。** 会話ファイルの形式は公開されていません。更新後に依頼が表示されなくなったら、Issue で知らせてください。
-- **今のところ暗い背景向けです。** 明るい背景では文字が読みにくくなります。
+- **読むだけです。** Claude Code や Codex が Mac に保存している会話ファイルを読みます。どこにも送信せず、トークンも使いません。保存するのは選んだ表示だけです。
+- **複数のアカウントで使えます。** `~/.claude` と、`CLAUDE_CONFIG_DIR` として使っている `~/.claude-*` フォルダを探します。Codex の会話は `~/.codex*` と `CODEX_HOME` から探します。
+- **Claude Code や Codex の更新で動かなくなることがあります。** 会話ファイルの形式は公開されていません。更新後に依頼が表示されなくなったら、Issue で知らせてください。
+- **暗い背景でも明るい背景でも使えます。** ターミナルの背景に合わせて色を選びます。合わないときは `REQUEST_CARDS_THEME` を `light` か `dark` にしてください。
 
 ## 開発
 

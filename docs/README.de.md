@@ -2,7 +2,7 @@
 
 [English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | Deutsch | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md)
 
-Sieh, worum du Claude Code gebeten hast, was es geantwortet hat und wie weit es gerade ist, ohne in der Unterhaltung zurückzublättern. Ein Tastendruck öffnet die Karten über deiner Arbeit, `q` schließt sie wieder.
+Sieh, worum du Claude Code oder Codex gebeten hast, was es geantwortet hat und wie weit es gerade ist, ohne in der Unterhaltung zurückzublättern. Ein Tastendruck öffnet die Karten über deiner Arbeit, `q` schließt sie wieder.
 
 ![Eine Karte pro Anfrage, die laufende in Gelb mit Fortschrittsbalken](../images/cards.png)
 
@@ -19,6 +19,8 @@ Mit `v` wechselst du die Ansicht. Das Popup merkt sich deine Wahl.
 <img src="../images/narrow.png" alt="Schmale Zeitleiste der Anfragen" width="300">
 
 ## Installation
+
+### Mit Herdr
 
 Du brauchst macOS, [Herdr](https://herdr.dev) ab 0.9 und [Node.js](https://nodejs.org) ab 20.
 
@@ -42,6 +44,33 @@ command = "meccatol.request-cards.side"
 description = "Anfragekarten neben Claude"
 ```
 
+### In jedem Terminal, ohne Herdr
+
+Du brauchst [Node.js](https://nodejs.org) ab 20. Getestet ist es unter macOS, unter Linux noch nicht.
+
+```sh
+npm install -g github:meccatol/herdr-request-cards
+request-cards
+```
+
+Starte es in dem Ordner, in dem du arbeitest, in einem zweiten Fenster oder Bereich. Es öffnet die neueste Unterhaltung dieses Ordners mit Claude Code oder Codex, `n` springt zur nächsten.
+
+In tmux öffnet diese Zeile in `~/.tmux.conf` die Karten mit `prefix+a` als Popup:
+
+```sh
+bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
+```
+
+### In Claude Code, als Mod
+
+Wenn du nur Claude Code benutzt, brauchst du sonst nichts, auch kein Node.js. Gib das in Claude Code ein:
+
+```
+/plugin install request-cards --marketplace meccatol/herdr-request-cards
+```
+
+Gib danach `/request-cards` ein. Die Karten dieser Unterhaltung öffnen sich in einem Bereich, die neueste zuerst. Ein Klick zeigt die ganze Antwort. Die drei Ansichten und die Tasten unten gehören zur Terminal-Version.
+
 ## Tasten
 
 | Taste | Wirkung |
@@ -51,6 +80,7 @@ description = "Anfragekarten neben Claude"
 | `/` | In Anfragen und Antworten suchen |
 | `y` | Antwort kopieren |
 | `v` | Ansicht wechseln |
+| `n` | Nächste Unterhaltung dieses Ordners (beim Start ohne Herdr) |
 | `d` `u` oder Mausrad | Blättern |
 | `g` `G` | Erste und neueste Anfrage |
 | `q` | Schließen |
@@ -86,10 +116,10 @@ Der Balken verschwindet, wenn die Datei leer ist oder sich 10 Minuten lang nicht
 
 ## Gut zu wissen
 
-- **Es wird nur gelesen.** Gelesen werden die Unterhaltungsdateien, die Claude Code auf deinem Mac ablegt. Nichts wird verschickt, und es werden keine Tokens verbraucht. Gespeichert wird nur die gewählte Ansicht.
-- **Mehrere Konten funktionieren.** Gesucht wird in `~/.claude` und in allen Ordnern `~/.claude-*`, die du als `CLAUDE_CONFIG_DIR` verwendest.
-- **Ein Update von Claude Code kann etwas kaputt machen.** Das Format der Dateien ist nicht dokumentiert. Wenn nach einem Update Anfragen fehlen, eröffne bitte ein Issue.
-- **Vorerst nur für dunkle Terminals.** Auf hellem Hintergrund sind die Farben schwer zu lesen.
+- **Es wird nur gelesen.** Gelesen werden die Unterhaltungsdateien, die Claude Code oder Codex auf deinem Mac ablegt. Nichts wird verschickt, und es werden keine Tokens verbraucht. Gespeichert wird nur die gewählte Ansicht.
+- **Mehrere Konten funktionieren.** Gesucht wird in `~/.claude` und in allen Ordnern `~/.claude-*`, die du als `CLAUDE_CONFIG_DIR` verwendest. Unterhaltungen mit Codex werden in `~/.codex*` und `CODEX_HOME` gesucht.
+- **Ein Update von Claude Code oder Codex kann etwas kaputt machen.** Das Format der Dateien ist nicht dokumentiert. Wenn nach einem Update Anfragen fehlen, eröffne bitte ein Issue.
+- **Dunkle und helle Terminals.** Die Farben richten sich nach dem Hintergrund. Falls das nicht stimmt, setze `REQUEST_CARDS_THEME` auf `light` oder `dark`.
 
 ## Entwicklung
 

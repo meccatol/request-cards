@@ -2,7 +2,7 @@
 
 [English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | 简体中文 | [繁體中文](README.zh-Hant.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md)
 
-不用往回翻对话，就能看到你让 Claude Code 做了什么、它怎么回答、现在进行到哪一步。按一个键，它就显示在工作界面上方；按 `q` 就消失。
+不用往回翻对话，就能看到你让 Claude Code 或 Codex 做了什么、它怎么回答、现在进行到哪一步。按一个键，它就显示在工作界面上方；按 `q` 就消失。
 
 ![每个请求一张卡片，正在进行的显示为黄色并带有进度条](../images/cards.png)
 
@@ -19,6 +19,8 @@
 <img src="../images/narrow.png" alt="按时间排列请求的窄视图" width="300">
 
 ## 安装
+
+### 在 Herdr 中使用
 
 需要 macOS、[Herdr](https://herdr.dev) 0.9 或更高版本，以及 [Node.js](https://nodejs.org) 20 或更高版本。
 
@@ -42,6 +44,33 @@ command = "meccatol.request-cards.side"
 description = "在 Claude 旁边显示请求卡片"
 ```
 
+### 不用 Herdr，在任何终端中使用
+
+需要 [Node.js](https://nodejs.org) 20 或更高版本。已在 macOS 上测试，尚未在 Linux 上测试。
+
+```sh
+npm install -g github:meccatol/herdr-request-cards
+request-cards
+```
+
+在你工作的文件夹里，用另一个窗口或窗格运行。它会打开该文件夹最近的 Claude Code 或 Codex 对话，按 `n` 切换到下一个。
+
+在 tmux 中，把这一行加入 `~/.tmux.conf`，就能用 `prefix+a` 以弹窗打开：
+
+```sh
+bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
+```
+
+### 作为 mod 在 Claude Code 中使用
+
+如果你只用 Claude Code，就不需要其他任何东西，连 Node.js 也不需要。在 Claude Code 的输入框中输入：
+
+```
+/plugin install request-cards --marketplace meccatol/herdr-request-cards
+```
+
+然后输入 `/request-cards`。当前对话的卡片会在窗格中打开，最新的在最前面，点击即可阅读完整回答。三种视图和下面的按键只适用于终端版本。
+
 ## 按键
 
 | 按键 | 作用 |
@@ -51,6 +80,7 @@ description = "在 Claude 旁边显示请求卡片"
 | `/` | 在请求和回答中查找 |
 | `y` | 复制回答 |
 | `v` | 切换视图 |
+| `n` | 此文件夹的下一个对话（不通过 Herdr 启动时） |
 | `d` `u` 或 滚轮 | 滚动 |
 | `g` `G` | 第一个请求，最新的请求 |
 | `q` | 关闭 |
@@ -86,10 +116,10 @@ Claude Code 不会记录长时间任务进行到哪里。要显示进度条，�
 
 ## 使用须知
 
-- **只读取。** 它读取 Claude Code 保存在你 Mac 上的对话文件，不会向任何地方发送内容，也不消耗 token。它只保存你选择的视图。
-- **支持多个账号。** 它会查找 `~/.claude`，以及你用作 `CLAUDE_CONFIG_DIR` 的 `~/.claude-*` 文件夹。
-- **Claude Code 更新后可能失效。** 对话文件的格式没有公开文档。如果更新后有请求不见了，请提交 issue。
-- **目前只适合深色背景。** 在浅色背景上文字不容易看清。
+- **只读取。** 它读取 Claude Code 或 Codex 保存在你 Mac 上的对话文件，不会向任何地方发送内容，也不消耗 token。它只保存你选择的视图。
+- **支持多个账号。** 它会查找 `~/.claude`，以及你用作 `CLAUDE_CONFIG_DIR` 的 `~/.claude-*` 文件夹。Codex 对话从 `~/.codex*` 和 `CODEX_HOME` 中查找。
+- **Claude Code 或 Codex 更新后可能失效。** 对话文件的格式没有公开文档。如果更新后有请求不见了，请提交 issue。
+- **深色和浅色背景都支持。** 颜色会跟随终端背景。如果判断有误，请把 `REQUEST_CARDS_THEME` 设为 `light` 或 `dark`。
 
 ## 开发
 

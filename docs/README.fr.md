@@ -2,7 +2,7 @@
 
 [English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [Deutsch](README.de.md) | [Español](README.es.md) | Français | [Italiano](README.it.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md)
 
-Voyez ce que vous avez demandé à Claude Code, ce qu’il a répondu et où il en est, sans remonter dans la conversation. Une touche les ouvre par-dessus votre travail, `q` les fait disparaître.
+Voyez ce que vous avez demandé à Claude Code ou Codex, ce qu’il a répondu et où il en est, sans remonter dans la conversation. Une touche les ouvre par-dessus votre travail, `q` les fait disparaître.
 
 ![Une carte par demande ; celle en cours est en jaune avec une barre de progression](../images/cards.png)
 
@@ -19,6 +19,8 @@ Appuyez sur `v` pour changer. La fenêtre retient votre choix.
 <img src="../images/narrow.png" alt="Une frise étroite des demandes" width="300">
 
 ## Installation
+
+### Avec Herdr
 
 Il vous faut macOS, [Herdr](https://herdr.dev) 0.9 ou plus récent et [Node.js](https://nodejs.org) 20 ou plus récent.
 
@@ -42,6 +44,33 @@ command = "meccatol.request-cards.side"
 description = "Cartes de demandes à côté de Claude"
 ```
 
+### Dans n’importe quel terminal, sans Herdr
+
+Il vous faut [Node.js](https://nodejs.org) 20 ou plus récent. Testé sous macOS, pas encore sous Linux.
+
+```sh
+npm install -g github:meccatol/herdr-request-cards
+request-cards
+```
+
+Lancez-le dans le dossier où vous travaillez, dans une autre fenêtre ou un autre panneau. Il ouvre la dernière conversation de ce dossier avec Claude Code ou Codex, et `n` passe à la suivante.
+
+Dans tmux, cette ligne dans `~/.tmux.conf` l’ouvre en fenêtre surgissante avec `prefix+a` :
+
+```sh
+bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
+```
+
+### Dans Claude Code, comme mod
+
+Si vous n’utilisez que Claude Code, il ne faut rien d’autre, pas même Node.js. Saisissez ceci dans Claude Code :
+
+```
+/plugin install request-cards --marketplace meccatol/herdr-request-cards
+```
+
+Saisissez ensuite `/request-cards`. Les cartes de cette conversation s’ouvrent dans un panneau, la plus récente en premier. Cliquez sur une carte pour lire toute la réponse. Les trois vues et les touches ci-dessous concernent la version terminal.
+
 ## Touches
 
 | Touche | Action |
@@ -51,6 +80,7 @@ description = "Cartes de demandes à côté de Claude"
 | `/` | Chercher dans les demandes et les réponses |
 | `y` | Copier la réponse |
 | `v` | Changer de vue |
+| `n` | Conversation suivante de ce dossier (lancé sans Herdr) |
 | `d` `u` ou la molette | Faire défiler |
 | `g` `G` | Première demande et la plus récente |
 | `q` | Fermer |
@@ -86,10 +116,10 @@ La barre disparaît quand le fichier est vide ou n’a pas changé depuis 10 min
 
 ## Bon à savoir
 
-- **Lecture seule.** L’outil lit les fichiers de conversation que Claude Code garde sur votre Mac. Il n’envoie rien et ne consomme aucun token. Il n’enregistre que la vue choisie.
-- **Plusieurs comptes sont possibles.** Il cherche dans `~/.claude` et dans tout dossier `~/.claude-*` que vous utilisez comme `CLAUDE_CONFIG_DIR`.
-- **Une mise à jour de Claude Code peut le casser.** Le format de ces fichiers n’est pas documenté. Si des demandes manquent après une mise à jour, ouvrez une issue.
-- **Terminaux sombres uniquement pour l’instant.** Les couleurs se lisent mal sur un fond clair.
+- **Lecture seule.** L’outil lit les fichiers de conversation que Claude Code ou Codex garde sur votre Mac. Il n’envoie rien et ne consomme aucun token. Il n’enregistre que la vue choisie.
+- **Plusieurs comptes sont possibles.** Il cherche dans `~/.claude` et dans tout dossier `~/.claude-*` que vous utilisez comme `CLAUDE_CONFIG_DIR`. Les conversations Codex sont cherchées dans `~/.codex*` et `CODEX_HOME`.
+- **Une mise à jour de Claude Code ou Codex peut le casser.** Le format de ces fichiers n’est pas documenté. Si des demandes manquent après une mise à jour, ouvrez une issue.
+- **Terminaux sombres et clairs.** Les couleurs suivent le fond. En cas d’erreur, donnez à `REQUEST_CARDS_THEME` la valeur `light` ou `dark`.
 
 ## Développement
 

@@ -2,7 +2,7 @@
 
 [English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [Deutsch](README.de.md) | Español | [Français](README.fr.md) | [Italiano](README.it.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md)
 
-Mira qué le pediste a Claude Code, qué respondió y por dónde va, sin tener que retroceder en la conversación. Pulsa una tecla y se abre sobre tu trabajo. Pulsa `q` y desaparece.
+Mira qué le pediste a Claude Code o Codex, qué respondió y por dónde va, sin tener que retroceder en la conversación. Pulsa una tecla y se abre sobre tu trabajo. Pulsa `q` y desaparece.
 
 ![Una tarjeta por petición; la que está en curso aparece en amarillo con una barra de progreso](../images/cards.png)
 
@@ -19,6 +19,8 @@ Pulsa `v` para cambiar. La ventana emergente recuerda tu elección.
 <img src="../images/narrow.png" alt="Una línea de tiempo estrecha con las peticiones" width="300">
 
 ## Instalación
+
+### Con Herdr
 
 Necesitas macOS, [Herdr](https://herdr.dev) 0.9 o posterior y [Node.js](https://nodejs.org) 20 o posterior.
 
@@ -42,6 +44,33 @@ command = "meccatol.request-cards.side"
 description = "Tarjetas de peticiones junto a Claude"
 ```
 
+### En cualquier terminal, sin Herdr
+
+Necesitas [Node.js](https://nodejs.org) 20 o posterior. Está probado en macOS, todavía no en Linux.
+
+```sh
+npm install -g github:meccatol/herdr-request-cards
+request-cards
+```
+
+Ejecútalo en la carpeta en la que trabajas, en otra ventana o panel. Abre la última conversación de esa carpeta con Claude Code o Codex, y `n` pasa a la siguiente.
+
+En tmux, esta línea en `~/.tmux.conf` lo abre como ventana emergente con `prefix+a`:
+
+```sh
+bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
+```
+
+### Dentro de Claude Code, como mod
+
+Si solo usas Claude Code, no necesitas nada más, ni siquiera Node.js. Escribe esto en Claude Code:
+
+```
+/plugin install request-cards --marketplace meccatol/herdr-request-cards
+```
+
+Después escribe `/request-cards`. Las tarjetas de esta conversación se abren en un panel, la más reciente primero. Haz clic en una para leer la respuesta completa. Las tres vistas y las teclas de abajo son de la versión de terminal.
+
 ## Teclas
 
 | Tecla | Qué hace |
@@ -51,6 +80,7 @@ description = "Tarjetas de peticiones junto a Claude"
 | `/` | Buscar en las peticiones y las respuestas |
 | `y` | Copiar la respuesta |
 | `v` | Cambiar de vista |
+| `n` | Siguiente conversación de esta carpeta (si se inicia sin Herdr) |
 | `d` `u` o la rueda | Desplazarse |
 | `g` `G` | Primera petición y la más reciente |
 | `q` | Cerrar |
@@ -86,10 +116,10 @@ La barra desaparece cuando el archivo está vacío o lleva 10 minutos sin cambia
 
 ## Conviene saber
 
-- **Solo lee.** Lee los archivos de conversación que Claude Code guarda en tu Mac. No envía nada a ninguna parte ni gasta tokens. Lo único que guarda es la vista que elegiste.
-- **Funciona con varias cuentas.** Busca en `~/.claude` y en cualquier carpeta `~/.claude-*` que uses como `CLAUDE_CONFIG_DIR`.
-- **Una actualización de Claude Code puede romperlo.** El formato de esos archivos no está documentado. Si faltan peticiones después de actualizar, abre un issue.
-- **Por ahora, solo para terminales oscuras.** Los colores se leen mal sobre fondo claro.
+- **Solo lee.** Lee los archivos de conversación que Claude Code o Codex guarda en tu Mac. No envía nada a ninguna parte ni gasta tokens. Lo único que guarda es la vista que elegiste.
+- **Funciona con varias cuentas.** Busca en `~/.claude` y en cualquier carpeta `~/.claude-*` que uses como `CLAUDE_CONFIG_DIR`. Las conversaciones de Codex se buscan en `~/.codex*` y `CODEX_HOME`.
+- **Una actualización de Claude Code o Codex puede romperlo.** El formato de esos archivos no está documentado. Si faltan peticiones después de actualizar, abre un issue.
+- **Terminales oscuras y claras.** Los colores siguen el fondo. Si no acierta, pon `REQUEST_CARDS_THEME` en `light` o `dark`.
 
 ## Desarrollo
 
