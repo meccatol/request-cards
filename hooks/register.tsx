@@ -126,7 +126,7 @@ export const register: Register = on => {
                 <Text key="facts" color={running ? 'yellow' : undefined} dimColor={!running}>{`${index + 1}  ${running ? '◐' : '●'} ${facts}`}</Text>
                 <Text key="when" color={running ? 'yellow' : undefined} dimColor={!running}>{when}</Text>
               </Box>
-              <Button key="prompt" plain onPress={() => update($, opened, current => (current === index ? -1 : index))}>
+              <Button key={`prompt-${index}`} plain onPress={() => update($, opened, current => (current === index ? -1 : index))}>
                 <Text bold maxLines={isOpen ? 40 : 2}>{isOpen ? turn.prompt.trim() : oneLine(turn.prompt)}</Text>
               </Button>
               {running ? <Text key="doing" dimColor maxLines={2}>{turn.doing || say('thinking')}</Text>
