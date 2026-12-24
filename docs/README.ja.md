@@ -1,4 +1,4 @@
-# Herdr 用リクエストカード
+# リクエストカード
 
 [English](../README.md) | [한국어](README.ko.md) | 日本語 | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md)
 
@@ -8,7 +8,7 @@ Claude Code や Codex に何を頼み、どう答え、いまどこまで進ん�
 
 ## 3 つの表示
 
-`v` で切り替えます。ポップアップは選んだ表示を覚えています。
+`v` で切り替えます。選んだ表示は次回も使われます。
 
 **一覧と回答。** 左で依頼を選ぶと、右に回答の全文が表示されます。表もそのまま読めます。
 
@@ -18,14 +18,54 @@ Claude Code や Codex に何を頼み、どう答え、いまどこまで進ん�
 
 <img src="../images/narrow.png" alt="依頼を時間順に並べた細い表示" width="300">
 
-## インストール
+## 状況別の使い方
 
-### Herdr で使う
+| | こんなとき | 使うもの |
+|---|---|---|
+| 1 | Claude Code だけを使っている | Claude Code の中で `/request-cards` |
+| 2 | Terminal、iTerm、VS Code のターミナルなど普通のターミナルで、Codex を使う、または Claude Code と併用している | 別のウィンドウや分割した画面で `request-cards` コマンド |
+| 3 | tmux の中で作業している | キーで開くポップアップ |
+| 4 | Herdr を使っている | プラグイン（ポップアップまたは横のペイン） |
+| 5 | Herdr デスクトップアプリを使っている | キーで開くペイン |
+| 6 | 以前の会話を読み返したい | そのフォルダで `request-cards`、続けて `n` |
+
+### 1. Claude Code だけを使う
+
+Claude Code だけを使っているなら、ほかに必要なものはありません。Node.js も不要です。Claude Code の入力欄にこう入力します。
+
+```
+/plugin install request-cards --marketplace meccatol/request-cards
+```
+
+続けて `/request-cards` と入力します。今の会話のカードが新しい順にペインに開き、クリックすると回答全体を読めます。3 つの表示と下のキーは、ターミナルで実行したときだけ使えます。
+
+### 2. 普通のターミナルで Codex や Claude Code を使う
+
+[Node.js](https://nodejs.org) 20 以降が必要です。macOS でテスト済みです。Linux ではまだテストしていません。
+
+```sh
+npm install -g github:meccatol/request-cards
+request-cards
+```
+
+作業中のフォルダで、別のウィンドウかペインから実行します。そのフォルダの最新の Claude Code または Codex の会話が開き、`n` で次の会話に移ります。
+
+### 3. tmux を使う
+
+コマンドは 2 と同じ手順でインストールします。
+
+tmux では、`~/.tmux.conf` に次の行を書くと `prefix+a` でポップアップとして開きます。
+
+```sh
+bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
+```
+
+### 4. Herdr を使う
 
 macOS、[Herdr](https://herdr.dev) 0.9 以降、[Node.js](https://nodejs.org) 20 以降が必要です。
 
 ```sh
-herdr plugin install meccatol/herdr-request-cards
+herdr plugin install meccatol/request-cards
 ```
 
 `~/.config/herdr/config.toml` にキーを追加し、`herdr server reload-config` を実行します。
@@ -44,32 +84,19 @@ command = "meccatol.request-cards.side"
 description = "リクエストカードを Claude の横に表示"
 ```
 
-### Herdr なしで、どのターミナルでも使う
+### 5. Herdr デスクトップアプリを使う
 
-[Node.js](https://nodejs.org) 20 以降が必要です。macOS でテスト済みです。Linux ではまだテストしていません。
+このリポジトリをクローンし、`~/.config/herdr-app/keys.json` の `global` に次の行を追加します。パスは自分の環境に合わせてください。同じタブの Claude の横に開きます。
 
-```sh
-npm install -g github:meccatol/herdr-request-cards
-request-cards
+```json
+"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/request-cards/run.sh", "screen.mjs", "--same-tab"]}}
 ```
 
-作業中のフォルダで、別のウィンドウかペインから実行します。そのフォルダの最新の Claude Code または Codex の会話が開き、`n` で次の会話に移ります。
+### 6. 以前の会話を読み返す
 
-tmux では、`~/.tmux.conf` に次の行を書くと `prefix+a` でポップアップとして開きます。
+コマンドは 2 と同じ手順でインストールします。
 
-```sh
-bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
-```
-
-### Claude Code の中で mod として使う
-
-Claude Code だけを使っているなら、ほかに必要なものはありません。Node.js も不要です。Claude Code の入力欄にこう入力します。
-
-```
-/plugin install request-cards --marketplace meccatol/herdr-request-cards
-```
-
-続けて `/request-cards` と入力します。今の会話のカードが新しい順にペインに開き、クリックすると回答全体を読めます。3 つの表示と下のキーは、ターミナルで実行したときだけ使えます。
+終わった会話も読めます。その会話をしたフォルダで `request-cards` を実行し、目的の会話が出るまで `n` を押します。`/` で検索し、`y` で回答をコピーします。
 
 ## キー
 
@@ -92,16 +119,8 @@ Claude Code だけを使っているなら、ほかに必要なものはあり�
 自分で選ぶ場合は、言語コード（`en`、`ko`、`ja`、`zh-Hans`、`zh-Hant`、`de`、`es`、`fr`、`it`、`pt-BR`、`ru`）をファイルに書きます。
 
 ```sh
-mkdir -p ~/.config/herdr/plugins/config/meccatol.request-cards
-echo ja > ~/.config/herdr/plugins/config/meccatol.request-cards/language
-```
-
-## Herdr デスクトップアプリで使う
-
-このリポジトリをクローンし、`~/.config/herdr-app/keys.json` の `global` に次の行を追加します。パスは自分の環境に合わせてください。同じタブの Claude の横に開きます。
-
-```json
-"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/herdr-request-cards/run.sh", "screen.mjs", "--same-tab"]}}
+mkdir -p ~/.config/request-cards
+echo ja > ~/.config/request-cards/language
 ```
 
 ## 長い作業の進み具合バー（任意）

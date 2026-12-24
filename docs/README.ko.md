@@ -1,4 +1,4 @@
-# Herdr 용 요청 카드
+# 요청 카드
 
 [English](../README.md) | 한국어 | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md)
 
@@ -8,7 +8,7 @@ Claude Code 나 Codex 에 무엇을 시켰고, 뭐라고 답했고, 지금 어�
 
 ## 세 가지 모양
 
-`v` 를 누르면 바뀝니다. 띄우는 창은 고른 모양을 기억합니다.
+`v` 를 누르면 바뀝니다. 고른 모양은 다음에도 그대로입니다.
 
 **목록과 답변.** 왼쪽에서 요청을 고르면 오른쪽에 답변 전체가 나옵니다. 표도 모양대로 보입니다.
 
@@ -18,14 +18,54 @@ Claude Code 나 Codex 에 무엇을 시켰고, 뭐라고 답했고, 지금 어�
 
 <img src="../images/narrow.png" alt="요청을 시간 순서로 보여 주는 좁은 창" width="300">
 
-## 설치
+## 상황별 사용 방법
 
-### Herdr 에서 쓰기
+| | 이럴 때 | 이렇게 씁니다 |
+|---|---|---|
+| 1 | Claude Code 만 쓴다 | Claude Code 안에서 `/request-cards` |
+| 2 | Codex 를 쓰거나 Claude Code 와 함께 쓰고, 터미널은 macOS 터미널, iTerm, VS Code 터미널처럼 평범한 것이다 | 다른 창이나 나눈 화면에서 `request-cards` 명령 |
+| 3 | tmux 안에서 일한다 | 단축키로 화면 위에 띄우기 |
+| 4 | Herdr 를 쓴다 | 플러그인으로 화면 위에 띄우거나 옆에 붙이기 |
+| 5 | Herdr 데스크톱 앱을 쓴다 | 단축키로 옆에 열기 |
+| 6 | 지난 대화를 다시 읽고 싶다 | 그 폴더에서 `request-cards`, 그다음 `n` |
+
+### 1. Claude Code 만 쓸 때
+
+Claude Code 만 쓴다면 다른 것은 필요 없습니다. Node.js 도 필요 없습니다. Claude Code 입력 칸에 이렇게 칩니다.
+
+```
+/plugin install request-cards --marketplace meccatol/request-cards
+```
+
+그다음 `/request-cards` 를 칩니다. 지금 대화의 카드가 옆 창에 최근 것부터 열리고, 카드를 클릭하면 답변 전체가 나옵니다. 세 가지 모양과 아래의 키는 터미널에서 실행할 때만 쓸 수 있습니다.
+
+### 2. 평범한 터미널에서 Codex 나 Claude Code 를 쓸 때
+
+[Node.js](https://nodejs.org) 20 이상이 필요합니다. macOS 에서 테스트했고 Linux 에서는 아직 테스트하지 못했습니다.
+
+```sh
+npm install -g github:meccatol/request-cards
+request-cards
+```
+
+일하는 폴더에서, 다른 창이나 나눈 화면에 실행합니다. 그 폴더의 가장 최근 Claude Code 또는 Codex 대화가 열리고, `n` 을 누르면 다음 대화로 넘어갑니다.
+
+### 3. tmux 를 쓸 때
+
+명령은 2번처럼 설치합니다.
+
+tmux 를 쓴다면 `~/.tmux.conf` 에 이 줄을 넣으면 `prefix+a` 로 화면 위에 뜹니다.
+
+```sh
+bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
+```
+
+### 4. Herdr 를 쓸 때
 
 macOS, [Herdr](https://herdr.dev) 0.9 이상, [Node.js](https://nodejs.org) 20 이상이 필요합니다.
 
 ```sh
-herdr plugin install meccatol/herdr-request-cards
+herdr plugin install meccatol/request-cards
 ```
 
 `~/.config/herdr/config.toml` 에 단축키를 넣고 `herdr server reload-config` 를 실행합니다.
@@ -44,32 +84,19 @@ command = "meccatol.request-cards.side"
 description = "요청 카드를 옆에 붙이기, 떼기"
 ```
 
-### Herdr 없이 아무 터미널에서나 쓰기
+### 5. Herdr 데스크톱 앱을 쓸 때
 
-[Node.js](https://nodejs.org) 20 이상이 필요합니다. macOS 에서 테스트했고 Linux 에서는 아직 테스트하지 못했습니다.
+이 저장소를 내려받고 `~/.config/herdr-app/keys.json` 의 `global` 에 아래 줄을 넣습니다. 경로는 내려받은 곳으로 바꿉니다. 같은 탭의 Claude 옆에 열립니다.
 
-```sh
-npm install -g github:meccatol/herdr-request-cards
-request-cards
+```json
+"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/request-cards/run.sh", "screen.mjs", "--same-tab"]}}
 ```
 
-일하는 폴더에서, 다른 창이나 나눈 화면에 실행합니다. 그 폴더의 가장 최근 Claude Code 또는 Codex 대화가 열리고, `n` 을 누르면 다음 대화로 넘어갑니다.
+### 6. 지난 대화를 다시 읽을 때
 
-tmux 를 쓴다면 `~/.tmux.conf` 에 이 줄을 넣으면 `prefix+a` 로 화면 위에 뜹니다.
+명령은 2번처럼 설치합니다.
 
-```sh
-bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
-```
-
-### Claude Code 안에서 mod 로 쓰기
-
-Claude Code 만 쓴다면 다른 것은 필요 없습니다. Node.js 도 필요 없습니다. Claude Code 입력 칸에 이렇게 칩니다.
-
-```
-/plugin install request-cards --marketplace meccatol/herdr-request-cards
-```
-
-그다음 `/request-cards` 를 칩니다. 지금 대화의 카드가 옆 창에 최근 것부터 열리고, 카드를 클릭하면 답변 전체가 나옵니다. 세 가지 모양과 아래의 키는 터미널에서 실행할 때만 쓸 수 있습니다.
+이미 끝난 대화도 볼 수 있습니다. 그 대화를 했던 폴더에서 `request-cards` 를 실행하고, 찾는 대화가 나올 때까지 `n` 을 누릅니다. `/` 로 글을 찾고 `y` 로 답변을 복사합니다.
 
 ## 키
 
@@ -92,16 +119,8 @@ Claude Code 만 쓴다면 다른 것은 필요 없습니다. Node.js 도 필요 
 직접 정하려면 언어 코드(`en`, `ko`, `ja`, `zh-Hans`, `zh-Hant`, `de`, `es`, `fr`, `it`, `pt-BR`, `ru`)를 파일에 적습니다.
 
 ```sh
-mkdir -p ~/.config/herdr/plugins/config/meccatol.request-cards
-echo ko > ~/.config/herdr/plugins/config/meccatol.request-cards/language
-```
-
-## Herdr 데스크톱 앱에서 쓰기
-
-이 저장소를 내려받고 `~/.config/herdr-app/keys.json` 의 `global` 에 아래 줄을 넣습니다. 경로는 내려받은 곳으로 바꿉니다. 같은 탭의 Claude 옆에 열립니다.
-
-```json
-"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/herdr-request-cards/run.sh", "screen.mjs", "--same-tab"]}}
+mkdir -p ~/.config/request-cards
+echo ko > ~/.config/request-cards/language
 ```
 
 ## 긴 작업의 진행 막대 (원할 때만)

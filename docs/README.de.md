@@ -1,4 +1,4 @@
-# Anfragekarten für Herdr
+# Anfragekarten
 
 [English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | Deutsch | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md)
 
@@ -8,7 +8,7 @@ Sieh, worum du Claude Code oder Codex gebeten hast, was es geantwortet hat und w
 
 ## Drei Ansichten
 
-Mit `v` wechselst du die Ansicht. Das Popup merkt sich deine Wahl.
+Mit `v` wechselst du die Ansicht. Deine Wahl bleibt gespeichert.
 
 **Liste und Antwort.** Wähle links eine Anfrage und lies rechts die ganze Antwort, Tabellen eingeschlossen.
 
@@ -18,14 +18,54 @@ Mit `v` wechselst du die Ansicht. Das Popup merkt sich deine Wahl.
 
 <img src="../images/narrow.png" alt="Schmale Zeitleiste der Anfragen" width="300">
 
-## Installation
+## So kannst du es benutzen
 
-### Mit Herdr
+| | Deine Situation | Was du benutzt |
+|---|---|---|
+| 1 | Du benutzt nur Claude Code | `/request-cards` in Claude Code |
+| 2 | Du benutzt Codex, auch zusammen mit Claude Code, in einem normalen Terminal wie Terminal, iTerm oder dem in VS Code | Den Befehl `request-cards` in einem zweiten Fenster oder geteilten Bereich |
+| 3 | Du arbeitest in tmux | Ein Popup per Taste |
+| 4 | Du benutzt Herdr | Das Plugin: Popup oder Bereich an der Seite |
+| 5 | Du benutzt die Herdr-Desktop-App | Ein Bereich, der sich per Taste öffnet |
+| 6 | Du willst eine frühere Unterhaltung nachlesen | `request-cards` in diesem Ordner, dann `n` |
+
+### 1. Nur Claude Code
+
+Wenn du nur Claude Code benutzt, brauchst du sonst nichts, auch kein Node.js. Gib das in Claude Code ein:
+
+```
+/plugin install request-cards --marketplace meccatol/request-cards
+```
+
+Gib danach `/request-cards` ein. Die Karten dieser Unterhaltung öffnen sich in einem Bereich, die neueste zuerst. Ein Klick zeigt die ganze Antwort. Die drei Ansichten und die Tasten unten gehören zur Terminal-Version.
+
+### 2. Codex oder Claude Code in einem normalen Terminal
+
+Du brauchst [Node.js](https://nodejs.org) ab 20. Getestet ist es unter macOS, unter Linux noch nicht.
+
+```sh
+npm install -g github:meccatol/request-cards
+request-cards
+```
+
+Starte es in dem Ordner, in dem du arbeitest, in einem zweiten Fenster oder Bereich. Es öffnet die neueste Unterhaltung dieses Ordners mit Claude Code oder Codex, `n` springt zur nächsten.
+
+### 3. tmux
+
+Installiere den Befehl wie unter 2.
+
+In tmux öffnet diese Zeile in `~/.tmux.conf` die Karten mit `prefix+a` als Popup:
+
+```sh
+bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
+```
+
+### 4. Herdr
 
 Du brauchst macOS, [Herdr](https://herdr.dev) ab 0.9 und [Node.js](https://nodejs.org) ab 20.
 
 ```sh
-herdr plugin install meccatol/herdr-request-cards
+herdr plugin install meccatol/request-cards
 ```
 
 Trage Tasten in `~/.config/herdr/config.toml` ein und führe dann `herdr server reload-config` aus:
@@ -44,32 +84,19 @@ command = "meccatol.request-cards.side"
 description = "Anfragekarten neben Claude"
 ```
 
-### In jedem Terminal, ohne Herdr
+### 5. Herdr-Desktop-App
 
-Du brauchst [Node.js](https://nodejs.org) ab 20. Getestet ist es unter macOS, unter Linux noch nicht.
+Klone dieses Repository und füge im Abschnitt `global` von `~/.config/herdr-app/keys.json` diese Taste mit deinem eigenen Pfad hinzu. Die Karten öffnen sich neben dem Claude im selben Tab.
 
-```sh
-npm install -g github:meccatol/herdr-request-cards
-request-cards
+```json
+"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/request-cards/run.sh", "screen.mjs", "--same-tab"]}}
 ```
 
-Starte es in dem Ordner, in dem du arbeitest, in einem zweiten Fenster oder Bereich. Es öffnet die neueste Unterhaltung dieses Ordners mit Claude Code oder Codex, `n` springt zur nächsten.
+### 6. Eine frühere Unterhaltung nachlesen
 
-In tmux öffnet diese Zeile in `~/.tmux.conf` die Karten mit `prefix+a` als Popup:
+Installiere den Befehl wie unter 2.
 
-```sh
-bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
-```
-
-### In Claude Code, als Mod
-
-Wenn du nur Claude Code benutzt, brauchst du sonst nichts, auch kein Node.js. Gib das in Claude Code ein:
-
-```
-/plugin install request-cards --marketplace meccatol/herdr-request-cards
-```
-
-Gib danach `/request-cards` ein. Die Karten dieser Unterhaltung öffnen sich in einem Bereich, die neueste zuerst. Ein Klick zeigt die ganze Antwort. Die drei Ansichten und die Tasten unten gehören zur Terminal-Version.
+Das geht auch, wenn die Unterhaltung schon beendet ist. Starte `request-cards` in dem Ordner, in dem du sie geführt hast, und drücke `n`, bis sie erscheint. `/` sucht Text, `y` kopiert die Antwort.
 
 ## Tasten
 
@@ -92,16 +119,8 @@ Englisch, Koreanisch, Japanisch, vereinfachtes und traditionelles Chinesisch, De
 Wenn du selbst wählen möchtest, schreibe den Sprachcode (`en`, `ko`, `ja`, `zh-Hans`, `zh-Hant`, `de`, `es`, `fr`, `it`, `pt-BR` oder `ru`) in eine Datei:
 
 ```sh
-mkdir -p ~/.config/herdr/plugins/config/meccatol.request-cards
-echo de > ~/.config/herdr/plugins/config/meccatol.request-cards/language
-```
-
-## In der Herdr-Desktop-App
-
-Klone dieses Repository und füge im Abschnitt `global` von `~/.config/herdr-app/keys.json` diese Taste mit deinem eigenen Pfad hinzu. Die Karten öffnen sich neben dem Claude im selben Tab.
-
-```json
-"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/herdr-request-cards/run.sh", "screen.mjs", "--same-tab"]}}
+mkdir -p ~/.config/request-cards
+echo de > ~/.config/request-cards/language
 ```
 
 ## Fortschrittsbalken für lange Aufgaben (optional)

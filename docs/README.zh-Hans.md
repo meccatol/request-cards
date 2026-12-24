@@ -1,4 +1,4 @@
-# Herdr 请求卡片
+# 请求卡片
 
 [English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | 简体中文 | [繁體中文](README.zh-Hant.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português (Brasil)](README.pt-BR.md) | [Русский](README.ru.md)
 
@@ -8,7 +8,7 @@
 
 ## 三种视图
 
-按 `v` 切换。弹出窗口会记住你的选择。
+按 `v` 切换。它会记住你选择的视图。
 
 **列表和回答。** 在左边选择请求，右边显示完整回答，表格也能正常显示。
 
@@ -18,14 +18,54 @@
 
 <img src="../images/narrow.png" alt="按时间排列请求的窄视图" width="300">
 
-## 安装
+## 按使用场景选择
 
-### 在 Herdr 中使用
+| | 你的情况 | 使用方式 |
+|---|---|---|
+| 1 | 只用 Claude Code | 在 Claude Code 中输入 `/request-cards` |
+| 2 | 在 Terminal、iTerm 或 VS Code 终端等普通终端中使用 Codex，或同时使用 Claude Code | 在另一个窗口或分屏中运行 `request-cards` 命令 |
+| 3 | 在 tmux 中工作 | 用快捷键打开弹窗 |
+| 4 | 使用 Herdr | 插件：弹窗或侧边窗格 |
+| 5 | 使用 Herdr 桌面应用 | 用快捷键打开窗格 |
+| 6 | 想重读以前的对话 | 在那个文件夹中运行 `request-cards`，再按 `n` |
+
+### 1. 只用 Claude Code
+
+如果你只用 Claude Code，就不需要其他任何东西，连 Node.js 也不需要。在 Claude Code 的输入框中输入：
+
+```
+/plugin install request-cards --marketplace meccatol/request-cards
+```
+
+然后输入 `/request-cards`。当前对话的卡片会在窗格中打开，最新的在最前面，点击即可阅读完整回答。三种视图和下面的按键只适用于终端版本。
+
+### 2. 在普通终端中使用 Codex 或 Claude Code
+
+需要 [Node.js](https://nodejs.org) 20 或更高版本。已在 macOS 上测试，尚未在 Linux 上测试。
+
+```sh
+npm install -g github:meccatol/request-cards
+request-cards
+```
+
+在你工作的文件夹里，用另一个窗口或窗格运行。它会打开该文件夹最近的 Claude Code 或 Codex 对话，按 `n` 切换到下一个。
+
+### 3. 使用 tmux
+
+先按第 2 项安装命令。
+
+在 tmux 中，把这一行加入 `~/.tmux.conf`，就能用 `prefix+a` 以弹窗打开：
+
+```sh
+bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
+```
+
+### 4. 使用 Herdr
 
 需要 macOS、[Herdr](https://herdr.dev) 0.9 或更高版本，以及 [Node.js](https://nodejs.org) 20 或更高版本。
 
 ```sh
-herdr plugin install meccatol/herdr-request-cards
+herdr plugin install meccatol/request-cards
 ```
 
 在 `~/.config/herdr/config.toml` 中添加快捷键，然后运行 `herdr server reload-config`：
@@ -44,32 +84,19 @@ command = "meccatol.request-cards.side"
 description = "在 Claude 旁边显示请求卡片"
 ```
 
-### 不用 Herdr，在任何终端中使用
+### 5. 使用 Herdr 桌面应用
 
-需要 [Node.js](https://nodejs.org) 20 或更高版本。已在 macOS 上测试，尚未在 Linux 上测试。
+克隆本仓库，然后在 `~/.config/herdr-app/keys.json` 的 `global` 部分添加下面这一行，并换成你自己的路径。它会在同一标签页的 Claude 旁边打开。
 
-```sh
-npm install -g github:meccatol/herdr-request-cards
-request-cards
+```json
+"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/request-cards/run.sh", "screen.mjs", "--same-tab"]}}
 ```
 
-在你工作的文件夹里，用另一个窗口或窗格运行。它会打开该文件夹最近的 Claude Code 或 Codex 对话，按 `n` 切换到下一个。
+### 6. 重读以前的对话
 
-在 tmux 中，把这一行加入 `~/.tmux.conf`，就能用 `prefix+a` 以弹窗打开：
+先按第 2 项安装命令。
 
-```sh
-bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
-```
-
-### 作为 mod 在 Claude Code 中使用
-
-如果你只用 Claude Code，就不需要其他任何东西，连 Node.js 也不需要。在 Claude Code 的输入框中输入：
-
-```
-/plugin install request-cards --marketplace meccatol/herdr-request-cards
-```
-
-然后输入 `/request-cards`。当前对话的卡片会在窗格中打开，最新的在最前面，点击即可阅读完整回答。三种视图和下面的按键只适用于终端版本。
+已经结束的对话也能看。在当时对话的文件夹中运行 `request-cards`，按 `n` 直到出现要找的对话。用 `/` 查找文字，用 `y` 复制回答。
 
 ## 按键
 
@@ -92,16 +119,8 @@ bind a display-popup -E -w 86% -h 90% -d "#{pane_current_path}" request-cards
 如果想自己指定，请把语言代码（`en`、`ko`、`ja`、`zh-Hans`、`zh-Hant`、`de`、`es`、`fr`、`it`、`pt-BR` 或 `ru`）写入文件：
 
 ```sh
-mkdir -p ~/.config/herdr/plugins/config/meccatol.request-cards
-echo zh-Hans > ~/.config/herdr/plugins/config/meccatol.request-cards/language
-```
-
-## 在 Herdr 桌面应用中使用
-
-克隆本仓库，然后在 `~/.config/herdr-app/keys.json` 的 `global` 部分添加下面这一行，并换成你自己的路径。它会在同一标签页的 Claude 旁边打开。
-
-```json
-"cmd-shift-m": {"command": "pane.split", "args": {"direction": "right", "argv": ["sh", "/path/to/herdr-request-cards/run.sh", "screen.mjs", "--same-tab"]}}
+mkdir -p ~/.config/request-cards
+echo zh-Hans > ~/.config/request-cards/language
 ```
 
 ## 长时间任务的进度条（可选）

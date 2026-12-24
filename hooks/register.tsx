@@ -18,7 +18,7 @@ const say = (name: string, n?: number) => word(language, name, n)
 const pickLanguage = async ($: EngineInterface) => {
   let chosen = ''
   try {
-    chosen = await $.fs.read(`${(await $.env.get('HOME')) ?? ''}/.config/herdr/plugins/config/meccatol.request-cards/language`)
+    chosen = await $.fs.read(`${(await $.env.get('HOME')) ?? ''}/.config/request-cards/language`)
   } catch {
     chosen = ''
   }

@@ -6,6 +6,8 @@
 //   node screen.mjs --session <id> | --file <transcript>        any conversation, in any terminal
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
 import { Conversation, conversationsIn, progressOf, sessionOfPane, sessionOfSameTab, transcriptFile } from "./conversation.mjs";
 import { ago, duration, say } from "./languages.mjs";
 import { color as C, firstWords, fit, markdown, paint, useLightColours, width, wrap } from "./text.mjs";
@@ -14,7 +16,7 @@ const option = (name) => { const i = process.argv.indexOf(`--${name}`); return i
 const pane = option("pane") || process.env.REQUEST_CARDS_PANE || "";
 const sameTab = process.argv.includes("--same-tab") && !!process.env.HC_TERMINAL_ID;
 const VIEWS = ["cards", "split", "narrow"];
-const REMEMBERED = process.env.HERDR_PLUGIN_STATE_DIR ? `${process.env.HERDR_PLUGIN_STATE_DIR}/popup-view` : ""; // the view picked with v, for next time
+const REMEMBERED = path.join(os.homedir(), ".config/request-cards/view"); // the view picked with v, for next time
 const remembered = () => { try { const v = fs.readFileSync(REMEMBERED, "utf8").trim(); return VIEWS.includes(v) ? v : ""; } catch { return ""; } };
 const state = { view: VIEWS.includes(option("view")) ? option("view") : remembered() || "cards", chosen: -1, open: new Set(), top: 0, stick: true, answerTop: 0, side: "list", find: null, typing: false, note: "" };
 const byFolder = !pane && !sameTab && !option("session") && !option("file");
@@ -165,7 +167,7 @@ function key(k) {
   else if (k === "\r") toggle(); else if (k === "\t") state.side = state.side === "list" ? "answer" : "list";
   else if (k === "n" && byFolder) nextConversation();
   else if (k === "/") { state.typing = true; state.find = ""; }
-  else if (k === "v") { state.view = VIEWS[(VIEWS.indexOf(state.view) + 1) % 3]; state.show = true; if (REMEMBERED && !option("view")) try { fs.writeFileSync(REMEMBERED, state.view); } catch { /* still changes this time */ } }
+  else if (k === "v") { state.view = VIEWS[(VIEWS.indexOf(state.view) + 1) % 3]; state.show = true; if (!option("view") && !option("dump")) try { fs.mkdirSync(path.dirname(REMEMBERED), { recursive: true }); fs.writeFileSync(REMEMBERED, state.view); } catch { /* still changes this time */ } }
   else if (k === "y") { const t = shown()[state.chosen]; if (t?.answer) { copy(t.answer); state.note = say("copied", t.number); } }
 }
 
